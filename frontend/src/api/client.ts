@@ -17,7 +17,7 @@ import {
 } from "../types";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.curavex.workers.dev";
+  process.env.NEXT_PUBLIC_API_URL || "https://api.hajree.workers.dev";
 const TOKEN_KEY = "hajree_token";
 
 export function getStoredToken(): string | null {

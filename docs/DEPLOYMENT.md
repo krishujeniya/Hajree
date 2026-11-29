@@ -8,7 +8,7 @@ Hajree deploys to **Cloudflare** only: Cloudflare Pages serves the Next.js stati
 
 ### Overview of Cloudflare Components
 - **Frontend**: Cloudflare Pages (`https://hajree.pages.dev`) serving the Next.js static export from `frontend/out`.
-- **Backend API**: Cloudflare Worker `api` (`edge/worker.ts` & `wrangler.jsonc`) at `https://api.curavex.workers.dev`, handling JWT auth, role RBAC, attendance registers, and lecture management on D1 + KV.
+- **Backend API**: Cloudflare Worker `api` (`edge/worker.ts` & `wrangler.jsonc`) at `https://api.hajree.workers.dev`, handling JWT auth, role RBAC, attendance registers, and lecture management on D1 + KV.
 
 The frontend calls the Worker directly via `NEXT_PUBLIC_API_URL`; there is no gateway layer.
 
@@ -49,7 +49,7 @@ npm run build                                   # produces frontend/out
 npx wrangler pages deploy out --project-name=hajree
 ```
 
-Set `NEXT_PUBLIC_API_URL=https://api.curavex.workers.dev` as a Pages build environment variable (or in `frontend/.env.local`) before building so the API base URL is baked into the static export.
+Set `NEXT_PUBLIC_API_URL=https://api.hajree.workers.dev` as a Pages build environment variable (or in `frontend/.env.local`) before building so the API base URL is baked into the static export.
 
 ### Step 4: Automated GitHub Actions Deployments
 Configure GitHub repository secrets under **Settings** → **Secrets and variables** → **Actions**:

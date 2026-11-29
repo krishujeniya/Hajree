@@ -8,7 +8,7 @@
    - **Configured Variable**: `NEXT_PUBLIC_API_URL` → Worker API base URL
 
 2. **Backend API (Cloudflare Worker)**:
-   - **URL**: `https://api.curavex.workers.dev` (worker name `api`, defined in `wrangler.jsonc`)
+   - **URL**: `https://api.hajree.workers.dev` (worker name `api`, defined in `wrangler.jsonc`)
    - **Runtime**: Cloudflare Workers (TypeScript) with SQLite D1 & KV
    - **Configured Environment Variables**:
      - `ENVIRONMENT=production`
@@ -19,14 +19,14 @@
 ## Key Configuration Files
 - `edge/worker.ts`: Cloudflare Worker handling authentication, database operations, lectures, and attendance.
 - `wrangler.jsonc`: Cloudflare Worker configuration with D1 database and KV namespaces.
-- `frontend/src/api/client.ts`: Typed API client; base URL from `NEXT_PUBLIC_API_URL` (default `https://api.curavex.workers.dev`).
+- `frontend/src/api/client.ts`: Typed API client; base URL from `NEXT_PUBLIC_API_URL` (default `https://api.hajree.workers.dev`).
 - `.github/workflows/deploy.yml`: CI-driven deploy of Pages frontend + Worker.
 
 ## Verification Checks
 - **Frontend Build**: `cd frontend && npm ci && npm run build` → `frontend/out`
 - **UI Audit**: `node scripts/audit-ui.mjs`
-- **Worker Health**: `curl -s https://api.curavex.workers.dev/health`
+- **Worker Health**: `curl -s https://api.hajree.workers.dev/health`
 
 ## Notes
 - The FastAPI backend, Python tooling, Vite config, and the `api-hajree.pages.dev` Pages Functions gateway have been removed. The Worker is the sole backend.
-- `api.curavex.workers.dev` is the live Worker URL (worker name `api` on account subdomain `curavex`); verified `GET /health` → 200. The frontend defaults to it via `NEXT_PUBLIC_API_URL`.
+- `api.hajree.workers.dev` is the live Worker URL (worker name `api` on account subdomain `curavex`); verified `GET /health` → 200. The frontend defaults to it via `NEXT_PUBLIC_API_URL`.
