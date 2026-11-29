@@ -21,7 +21,7 @@
 ## 🚀 Live Deployments
 
 - **Frontend (Cloudflare Pages)**: [https://hajree.pages.dev](https://hajree.pages.dev)
-- **Backend API (Cloudflare Worker)**: `https://api.hajree.workers.dev` — the `api` worker defined in [`wrangler.jsonc`](wrangler.jsonc). The exact hostname depends on your Cloudflare account subdomain; override it for the frontend via `NEXT_PUBLIC_API_URL`.
+- **Backend API (Cloudflare Worker)**: `https://hajree.krishujeniya.workers.dev` — the `hajree` worker defined in [`wrangler.jsonc`](wrangler.jsonc). The exact hostname depends on your Cloudflare account subdomain; override it for the frontend via `NEXT_PUBLIC_API_URL`.
 
 ---
 
@@ -86,7 +86,7 @@ The app runs at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` (see `.env.ex
 ```bash
 # From the repo root — requires wrangler and Cloudflare credentials
 wrangler dev      # local worker with D1/KV bindings
-wrangler deploy   # deploy to api.hajree.workers.dev
+wrangler deploy   # deploy to hajree.krishujeniya.workers.dev
 ```
 
 The worker (`edge/worker.ts`) serves auth, users, subjects, lectures, attendance, and recognition endpoints backed by Cloudflare D1 and KV. See [`wrangler.jsonc`](wrangler.jsonc) for bindings and secrets.

@@ -30,7 +30,7 @@ Audited against the repository on 2026-11-06. This is one application, not a mul
 | \`/login\` | Existing credentials-based application login | Public until authenticated |
 | \`/register\` | Existing student self-registration | Public; backend restricts role to student |
 | \`/app\` | Existing role-specific application | Authenticated; app logic maintains role tab restrictions |
-| \`api.hajree.workers.dev\` | Worker REST API (auth, users, subjects, lectures, attendance) | API-specific authentication and authorization |
+| \`hajree.krishujeniya.workers.dev\` | Worker REST API (auth, users, subjects, lectures, attendance) | API-specific authentication and authorization |
 
 The site’s Docs navigation intentionally points to repository documentation, not the API worker.
 
