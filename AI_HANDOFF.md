@@ -29,4 +29,4 @@
 
 ## Notes
 - The FastAPI backend, Python tooling, Vite config, and the `api-hajree.pages.dev` Pages Functions gateway have been removed. The Worker is the sole backend.
-- `api.hajree.workers.dev` is the live Worker URL (worker name `api` on account subdomain `curavex`); verified `GET /health` → 200. The frontend defaults to it via `NEXT_PUBLIC_API_URL`.
+- `api.hajree.workers.dev` is the live Worker URL (worker name `api` on account subdomain `hajree`); verified `GET /health` → 200. The frontend defaults to it via `NEXT_PUBLIC_API_URL`.
