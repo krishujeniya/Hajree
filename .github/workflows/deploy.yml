@@ -60,7 +60,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy frontend/out --project-name=hajree
+          command: pages deploy frontend/out --project-name=hajree --branch main
 
       - name: Deploy Backend Worker to Cloudflare
         if: steps.check-secrets.outputs.has_secrets == 'true'
