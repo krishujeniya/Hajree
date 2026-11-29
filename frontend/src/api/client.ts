@@ -51,7 +51,7 @@ async function request<T>(
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     ...options,
-    credentials: options.credentials || "include",
+    credentials: options.credentials || "omit",
     headers,
   });
 
@@ -60,7 +60,7 @@ async function request<T>(
     try {
       const refreshRes = await fetch(`${BASE_URL}/auth/refresh`, {
         method: "POST",
-        credentials: "include",
+        credentials: "omit",
       });
       if (refreshRes.ok) {
         const data = (await refreshRes.json()) as AuthSession;
@@ -68,7 +68,7 @@ async function request<T>(
         headers.set("Authorization", `Bearer ${data.access_token}`);
         const retryRes = await fetch(`${BASE_URL}${endpoint}`, {
           ...options,
-          credentials: options.credentials || "include",
+          credentials: options.credentials || "omit",
           headers,
         });
         if (!retryRes.ok) {
