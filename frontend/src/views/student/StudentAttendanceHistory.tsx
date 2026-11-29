@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { History, Calendar, CheckCircle2, XCircle, BookOpen } from "lucide-react";
+import {
+  CheckCircle2,
+  XCircle,
+} from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { api } from "../../api/client";
 import { useToast } from "../../context/ToastContext";

@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
-  BookOpen,
-  Plus,
-  Users,
   Trash2,
-  UserCheck,
   UserX,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
@@ -137,7 +133,6 @@ export const SubjectManagement: React.FC = () => {
         </div>
         <Button
           onClick={() => setCreateModalOpen(true)}
-          icon={<Plus className="w-4 h-4" />}
         >
           New Course
         </Button>
@@ -186,7 +181,6 @@ export const SubjectManagement: React.FC = () => {
                   variant="outline"
                   className="w-full"
                   onClick={() => openStudentsModal(sub)}
-                  icon={<Users className="w-3.5 h-3.5" />}
                 >
                   Manage Roster ({sub.student_count || 0})
                 </Button>
@@ -259,7 +253,6 @@ export const SubjectManagement: React.FC = () => {
               size="sm"
               disabled={!selectedStudentToAdd}
               onClick={handleEnrollStudent}
-              icon={<UserCheck className="w-4 h-4" />}
             >
               Enroll
             </Button>

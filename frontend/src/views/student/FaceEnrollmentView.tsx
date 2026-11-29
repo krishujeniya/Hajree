@@ -2,12 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Camera,
   Upload,
-  CheckCircle2,
-  AlertCircle,
   Sparkles,
   Info,
-  ShieldCheck,
-  RefreshCw,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -157,7 +153,6 @@ export const FaceEnrollmentView: React.FC = () => {
             size="sm"
             onClick={handleResetFace}
             loading={resetting}
-            icon={<RefreshCw className="w-3.5 h-3.5" />}
           >
             Reset Face Profile
           </Button>
@@ -243,7 +238,6 @@ export const FaceEnrollmentView: React.FC = () => {
               {!cameraActive ? (
                 <Button
                   onClick={startCamera}
-                  icon={<Camera className="w-4 h-4" />}
                 >
                   Start Camera
                 </Button>
@@ -252,7 +246,6 @@ export const FaceEnrollmentView: React.FC = () => {
                   <Button
                     onClick={handleCaptureSelfie}
                     loading={uploading}
-                    icon={<Camera className="w-4 h-4" />}
                   >
                     Take & Enroll Photo
                   </Button>

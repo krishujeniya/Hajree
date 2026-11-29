@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Camera, Lock, User, Eye, EyeOff, Sparkles, ArrowRight } from "lucide-react";
+import { Lock, User, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { Button } from "../../components/common/Button";
@@ -35,12 +35,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToRegister }) => {
     }
   };
 
-  const fillDemo = (u: string, p: string, roleName: string) => {
-    setUsername(u);
-    setPassword(p);
-    toast.info(`Filled credentials for ${roleName}`);
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background">
       <div className="w-full max-w-sm">
@@ -64,37 +58,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToRegister }) => {
 
         {/* Form Container */}
         <div className="apple-glass rounded-xl p-7 shadow-sm">
-          {/* One-click demo credentials for quick access */}
-          <div className="mb-6 pb-5 border-b border-border/60">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground normal-case tracking-normal mb-2.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>One-Click Credentials:</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemo("admin", "admin", "Admin")}
-                className="px-2.5 py-1.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-xs font-semibold text-foreground apple-button text-center"
-              >
-                Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo("teacher", "changeme", "Faculty")}
-                className="px-2.5 py-1.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-xs font-semibold text-foreground apple-button text-center"
-              >
-                Faculty
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo("student", "changeme", "Student")}
-                className="px-2.5 py-1.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted text-xs font-semibold text-foreground apple-button text-center"
-              >
-                Student
-              </button>
-            </div>
-          </div>
-
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-foreground mb-1.5">
@@ -152,7 +115,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToRegister }) => {
               type="submit"
               className="w-full py-2.5 mt-2"
               loading={loading}
-              icon={<ArrowRight className="w-4 h-4" />}
             >
               Sign In
             </Button>

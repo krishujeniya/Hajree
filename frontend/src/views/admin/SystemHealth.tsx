@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
-  Activity,
   CheckCircle2,
   AlertTriangle,
-  RefreshCw,
-  Cpu,
-  Database,
-  Layers,
-  Shield,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -53,7 +47,6 @@ export const SystemHealth: React.FC = () => {
           variant="outline"
           onClick={fetchStatus}
           loading={loading}
-          icon={<RefreshCw className="w-4 h-4" />}
         >
           Refresh Diagnostics
         </Button>

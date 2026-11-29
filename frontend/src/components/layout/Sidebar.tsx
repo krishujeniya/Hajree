@@ -1,23 +1,10 @@
 import React from "react";
-import {
-  LayoutDashboard,
-  Users,
-  BookOpen,
-  Camera,
-  CalendarCheck,
-  FileSpreadsheet,
-  Activity,
-  UserCheck,
-  History,
-  Sparkles,
-} from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { Role } from "../../types";
 
 export interface NavItem {
   id: string;
   label: string;
-  icon: React.ReactNode;
   roles: Role[];
 }
 
@@ -32,25 +19,21 @@ export const navItems: NavItem[] = [
   {
     id: "admin-overview",
     label: "Overview",
-    icon: <LayoutDashboard className="w-4 h-4" />,
     roles: ["admin"],
   },
   {
     id: "admin-users",
     label: "Accounts",
-    icon: <Users className="w-4 h-4" />,
     roles: ["admin"],
   },
   {
     id: "admin-subjects",
     label: "Courses",
-    icon: <BookOpen className="w-4 h-4" />,
     roles: ["admin"],
   },
   {
     id: "admin-health",
     label: "Diagnostics",
-    icon: <Activity className="w-4 h-4" />,
     roles: ["admin"],
   },
 
@@ -58,25 +41,21 @@ export const navItems: NavItem[] = [
   {
     id: "teacher-dashboard",
     label: "Analytics",
-    icon: <LayoutDashboard className="w-4 h-4" />,
     roles: ["teacher"],
   },
   {
     id: "teacher-ai-attendance",
     label: "AI Camera",
-    icon: <Camera className="w-4 h-4" />,
     roles: ["teacher"],
   },
   {
     id: "teacher-manual",
     label: "Roll Call",
-    icon: <CalendarCheck className="w-4 h-4" />,
     roles: ["teacher"],
   },
   {
     id: "teacher-reports",
     label: "Registers & Export",
-    icon: <FileSpreadsheet className="w-4 h-4" />,
     roles: ["teacher"],
   },
 
@@ -84,19 +63,16 @@ export const navItems: NavItem[] = [
   {
     id: "student-dashboard",
     label: "My Standing",
-    icon: <UserCheck className="w-4 h-4" />,
     roles: ["student"],
   },
   {
     id: "student-history",
     label: "Session Log",
-    icon: <History className="w-4 h-4" />,
     roles: ["student"],
   },
   {
     id: "student-face",
     label: "Face Profile",
-    icon: <Sparkles className="w-4 h-4" />,
     roles: ["student"],
   },
 ];
@@ -163,7 +139,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
               }`}
             >
-              <span className="shrink-0">{item.icon}</span>
               <span>{item.label}</span>
             </button>
           );

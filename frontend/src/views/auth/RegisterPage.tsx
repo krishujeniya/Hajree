@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Camera, Lock, User, Mail, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Lock, User, Mail } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { Button } from "../../components/common/Button";
@@ -144,7 +144,6 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               type="submit"
               className="w-full py-2.5 mt-2"
               loading={loading}
-              icon={<CheckCircle2 className="w-4 h-4" />}
             >
               Complete Registration
             </Button>
@@ -155,7 +154,6 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               onClick={onSwitchToLogin}
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground font-medium"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Sign In</span>
             </button>
           </div>

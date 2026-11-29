@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Users, GraduationCap, Briefcase, BookOpen, Activity, ShieldCheck, ArrowRight } from "lucide-react";
+import {
+  GraduationCap,
+  Briefcase,
+  BookOpen,
+  Activity,
+  ShieldCheck,
+} from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
 import { api } from "../../api/client";
@@ -85,7 +91,6 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({ onNavigate }) => {
               variant="primary"
               size="sm"
               onClick={() => onNavigate("admin-users")}
-              icon={<Users className="w-3.5 h-3.5" />}
             >
               Manage Accounts
             </Button>
@@ -93,7 +98,6 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({ onNavigate }) => {
               variant="outline"
               size="sm"
               onClick={() => onNavigate("admin-subjects")}
-              icon={<BookOpen className="w-3.5 h-3.5" />}
             >
               Academic Courses
             </Button>
@@ -164,7 +168,6 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({ onNavigate }) => {
                     size="sm"
                     variant="ghost"
                     onClick={() => onNavigate("admin-subjects")}
-                    icon={<ArrowRight className="w-3.5 h-3.5" />}
                   >
                     Manage
                   </Button>

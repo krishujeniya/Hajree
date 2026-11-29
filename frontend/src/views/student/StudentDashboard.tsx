@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from "react";
 import {
-  UserCheck,
   CheckCircle2,
   AlertTriangle,
-  BookOpen,
-  Calendar,
   Sparkles,
-  ArrowRight,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -137,7 +133,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             size="sm"
             variant="outline"
             onClick={() => onNavigate("student-history")}
-            icon={<ArrowRight className="w-3.5 h-3.5" />}
           >
             Full Lecture History
           </Button>

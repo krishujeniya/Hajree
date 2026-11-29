@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  CalendarCheck,
-  CheckCircle2,
-  XCircle,
-  Save,
-  UserPlus,
-  BookOpen,
-} from "lucide-react";
+
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
 import { api } from "../../api/client";
@@ -189,7 +182,6 @@ export const ManualAttendanceView: React.FC = () => {
               onClick={handleSave}
               loading={saving}
               disabled={students.length === 0}
-              icon={<Save className="w-4 h-4" />}
             >
               Save Changes
             </Button>

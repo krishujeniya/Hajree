@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
-  Users,
   Search,
-  UserPlus,
   Trash2,
-  Camera,
   CheckCircle2,
   Upload,
 } from "lucide-react";
@@ -164,7 +161,6 @@ export const UserManagement: React.FC = () => {
         </div>
         <Button
           onClick={() => setCreateModalOpen(true)}
-          icon={<UserPlus className="w-4 h-4" />}
         >
           Add Account
         </Button>
@@ -259,7 +255,6 @@ export const UserManagement: React.FC = () => {
                           onClick={() => handleOpenFaceModal(u)}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-background hover:bg-muted text-[11px] font-mono apple-button transition-colors"
                         >
-                          <Camera className="w-3.5 h-3.5" />
                           <span>{u.face_image_count ?? 0} / 10 Faces</span>
                         </button>
                       ) : (

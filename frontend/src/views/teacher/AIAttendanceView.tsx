@@ -1,18 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Camera,
   Upload,
-  Sparkles,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  RefreshCw,
-  Video,
-  VideoOff,
-  UserCheck,
-  Save,
-  FileSpreadsheet,
-  FileText,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -350,7 +338,6 @@ export const AIAttendanceView: React.FC = () => {
                 <div className="flex items-center justify-center gap-3">
                   <Button
                     onClick={captureWebcamSnapshot}
-                    icon={<Camera className="w-4 h-4" />}
                   >
                     Capture Attendance Snapshot
                   </Button>
@@ -409,7 +396,6 @@ export const AIAttendanceView: React.FC = () => {
                 <Button
                   onClick={handleRunRecognition}
                   loading={recognizing}
-                  icon={<Sparkles className="w-4 h-4" />}
                 >
                   Run AI Recognition
                 </Button>
@@ -507,7 +493,6 @@ export const AIAttendanceView: React.FC = () => {
                 onClick={handleSaveAttendance}
                 loading={saving}
                 disabled={!selectedLectureId || students.length === 0}
-                icon={<Save className="w-4 h-4" />}
               >
                 Confirm & Save Attendance
               </Button>
@@ -520,7 +505,6 @@ export const AIAttendanceView: React.FC = () => {
                     rel="noreferrer"
                     className="flex-1 py-1.5 px-3 rounded-lg border border-border bg-muted/30 hover:bg-muted text-xs font-semibold text-foreground text-center flex items-center justify-center gap-1.5 tactile-button"
                   >
-                    <FileText className="w-3.5 h-3.5 text-foreground" />
                     <span>Download PDF</span>
                   </a>
                   <a
@@ -529,7 +513,6 @@ export const AIAttendanceView: React.FC = () => {
                     rel="noreferrer"
                     className="flex-1 py-1.5 px-3 rounded-lg border border-border bg-muted/30 hover:bg-muted text-xs font-semibold text-foreground text-center flex items-center justify-center gap-1.5 tactile-button"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-foreground" />
                     <span>Export CSV</span>
                   </a>
                 </div>

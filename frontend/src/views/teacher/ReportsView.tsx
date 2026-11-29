@@ -2,11 +2,6 @@ import React, { useEffect, useState } from "react";
 import {
   FileSpreadsheet,
   FileText,
-  Mail,
-  Download,
-  BookOpen,
-  Calendar,
-  Filter,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -125,7 +120,6 @@ export const ReportsView: React.FC = () => {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-sm shadow-sm tactile-button"
               >
-                <Download className="w-4 h-4" />
                 <span>Download PDF Report</span>
               </a>
             ) : (
@@ -155,7 +149,6 @@ export const ReportsView: React.FC = () => {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-sm shadow-sm tactile-button"
               >
-                <Download className="w-4 h-4" />
                 <span>Export CSV Spreadsheet</span>
               </a>
             ) : (

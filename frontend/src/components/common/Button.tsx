@@ -7,7 +7,6 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "danger" | "ghost";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
-  icon?: React.ReactNode;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -15,7 +14,6 @@ export const Button: React.FC<ButtonProps> = ({
   variant = "primary",
   size = "md",
   loading = false,
-  icon,
   className,
   disabled,
   ...props
@@ -52,8 +50,6 @@ export const Button: React.FC<ButtonProps> = ({
     >
       {loading ? (
         <Loader2 className="w-3.5 h-3.5 animate-spin text-current" />
-      ) : icon ? (
-        <span className="shrink-0">{icon}</span>
       ) : null}
       <span>{children}</span>
     </button>

@@ -3,12 +3,9 @@ import {
   Users,
   AlertTriangle,
   TrendingUp,
-  Mail,
   BookOpen,
   Calendar,
   CheckCircle2,
-  XCircle,
-  Sparkles,
 } from "lucide-react";
 import { Card } from "../../components/common/Card";
 import { Button } from "../../components/common/Button";
@@ -206,7 +203,6 @@ export const TeacherDashboard: React.FC = () => {
             onClick={handleNotifyDefaulters}
             loading={notifying}
             disabled={!dashboard?.defaulters || dashboard.defaulters.length === 0}
-            icon={<Mail className="w-4 h-4" />}
           >
             Email Defaulters ({dashboard?.defaulters.length || 0})
           </Button>
