@@ -1,174 +1,80 @@
-# Contributing to Hajri.ai
+# Contributing to Hajree
 
-Thank you for your interest in contributing to Hajri.ai! 🎉
+Thank you for your interest in contributing to Hajree!
 
-## 📋 Table of Contents
-- [Code of Conduct](#code-of-conduct)
-- [Getting Started](#getting-started)
-- [Development Setup](#development-setup)
-- [Project Structure](#project-structure)
-- [Coding Standards](#coding-standards)
-- [Testing](#testing)
-- [Pull Request Process](#pull-request-process)
-
-## 🤝 Code of Conduct
+## Code of Conduct
 
 - Be respectful and inclusive
 - Provide constructive feedback
 - Focus on what is best for the community
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/Hajri.ai.git`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/Hajree.git`
 3. Create a feature branch: `git checkout -b feature/amazing-feature`
 4. Make your changes
-5. Commit: `git commit -m 'Add amazing feature'`
-6. Push: `git push origin feature/amazing-feature`
-7. Open a Pull Request
+5. Commit with a conventional message
+6. Push and open a Pull Request
 
-## 💻 Development Setup
+## Development Setup
 
-```bash
-# Create virtual environment
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
-
-# Copy environment template
-cp .env.example .env
-# Edit .env with your credentials
-
-# Run the app
-streamlit run app.py
-```
-
-## 📁 Project Structure
-
-```
-src/
-├── config/         # Configuration
-├── database/       # Database layer
-├── core/           # Core business logic
-├── services/       # Business services
-├── ui/             # UI components
-└── utils/          # Utilities
-```
-
-## 📝 Coding Standards
-
-### Python Style
-- Follow PEP 8
-- Use Black for formatting: `black .`
-- Use isort for imports: `isort .`
-- Maximum line length: 100 characters
-
-### Type Hints
-```python
-def create_user(username: str, email: str) -> bool:
-    """Create a new user."""
-    pass
-```
-
-### Docstrings
-```python
-def calculate_attendance(student_id: int, subject_id: int) -> float:
-    """
-    Calculate attendance percentage for a student in a subject.
-    
-    Args:
-        student_id: The student's user ID
-        subject_id: The subject ID
-        
-    Returns:
-        Attendance percentage (0-100)
-        
-    Raises:
-        ValueError: If student or subject not found
-    """
-    pass
-```
-
-### Naming Conventions
-- Classes: `PascalCase`
-- Functions/Variables: `snake_case`
-- Constants: `UPPER_SNAKE_CASE`
-- Private methods: `_leading_underscore`
-
-## 🧪 Testing
+Frontend (Next.js 15, App Router, static export):
 
 ```bash
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=src
-
-# Run specific test file
-pytest tests/test_database/test_connection.py
+cd frontend
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-### Writing Tests
-```python
-def test_create_user():
-    """Test user creation"""
-    result = create_user("test_user", "test@example.com")
-    assert result is True
+Backend API (Cloudflare Worker, optional for local API work):
+
+```bash
+wrangler dev       # from repo root; requires wrangler login
 ```
 
-## 🔄 Pull Request Process
+Point the frontend at a local worker with `NEXT_PUBLIC_API_URL=http://localhost:8787` in `frontend/.env.local`.
 
-1. **Update Documentation**: If you change functionality, update the docs
-2. **Add Tests**: All new features must have tests
-3. **Pass CI**: Ensure all tests and linting pass
-4. **Update CHANGELOG**: Add your changes to CHANGELOG.md
-5. **Request Review**: Tag maintainers for review
+## Project Structure
+
+```
+edge/worker.ts     # Cloudflare Worker API (auth, D1, KV, attendance)
+frontend/src/
+├── api/           # Typed API client
+├── app/           # App Router pages (/ , /login, /register, /app)
+├── components/    # Shared UI components
+├── context/       # Auth & Toast providers
+├── marketing/     # Public landing page
+├── types/         # Shared TypeScript contracts
+└── views/         # Admin / Faculty / Student portals
+wrangler.jsonc     # Worker bindings & vars
+```
+
+## Coding Standards
+
+- TypeScript strict mode; keep types honest — no `any` without justification
+- Follow existing Tailwind/design-token conventions (`bg-card`, `border-border`, etc.)
+- No `transition-all`; use the shared `apple-*` timing utilities
+- Validate all API-boundary inputs; never log secrets or PII
+
+## Testing & Verification
+
+```bash
+cd frontend && npm run build     # TypeScript + production build
+node scripts/audit-ui.mjs        # View registration & a11y guardrails
+```
+
+## Pull Request Process
+
+1. Update documentation if you change functionality
+2. Pass CI (`npm run build` + `audit-ui.mjs`)
+3. Request review
 
 ### PR Title Format
+
 ```
 type(scope): description
 
-Examples:
-feat(auth): add password reset functionality
-fix(database): resolve connection pooling issue
-docs(readme): update installation instructions
+feat(auth): add password reset
+fix(attendance): correct export threshold
 ```
-
-### Types
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation
-- `style`: Formatting
-- `refactor`: Code restructuring
-- `test`: Adding tests
-- `chore`: Maintenance
-
-## 🐛 Reporting Bugs
-
-Use GitHub Issues with:
-- Clear title
-- Steps to reproduce
-- Expected vs actual behavior
-- Screenshots if applicable
-- Environment details (OS, Python version)
-
-## 💡 Suggesting Features
-
-Open an issue with:
-- Clear description
-- Use case
-- Proposed solution
-- Alternatives considered
-
-## 📞 Questions?
-
-- Open a GitHub Discussion
-- Check existing issues
-- Read the documentation in `docs/`
-
----
-
-Thank you for contributing! 🙏

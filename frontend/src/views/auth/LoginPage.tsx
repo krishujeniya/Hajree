@@ -48,12 +48,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSwitchToRegister }) => {
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4 shadow-sm border border-border/40 overflow-hidden">
             <img
-              src={`${(import.meta.env.BASE_URL || "/").replace(/\/$/, "")}/logo.svg`}
+              src="/logo.svg"
               alt="Hajree Logo"
               className="w-14 h-14"
             />
           </div>
-          <a href={(import.meta.env.BASE_URL || "/").replace(/\/$/, "") || "/"} className="inline-flex items-center text-xs text-muted-foreground hover:text-foreground mb-6">← Back to Hajree home</a>
+          <a href="/" className="inline-flex items-center text-xs text-muted-foreground hover:text-foreground mb-6">← Back to Hajree home</a>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Hajree
           </h1>

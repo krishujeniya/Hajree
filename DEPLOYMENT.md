@@ -1,7 +1,6 @@
 # Deployment Guide — Hajree
 
 > Operational Runbook for Production Deployment, Health Verification, and Rollbacks.
-> Standardized across the project suite in conformance with deployment engineering patterns.
 
 ---
 
@@ -10,99 +9,70 @@
 **Application Type**: Attendance & Identity Verification Platform
 
 ### Declared Service Topology
-- **`hajree_app`**: FastAPI backend + Bun compiled frontend (Port: `8000`)
+- **`hajree` (Cloudflare Pages)**: Next.js static export (`frontend/out`) — `https://hajree.pages.dev`
+- **`api` (Cloudflare Worker)**: TypeScript API (`edge/worker.ts`) with D1 database and KV namespace — `https://api.<account-subdomain>.workers.dev`
 
-All services are orchestrated via `docker-compose.yml` with isolated internal bridge networking, non-root system users (uid 1001), and layer-cached multi-stage container builds.
+The frontend calls the Worker directly via `NEXT_PUBLIC_API_URL`. There is no API gateway layer.
 
 ---
 
 ## 2. Environment Configuration
 
-Supply environment variables via a secure `.env` file (or CI/CD secrets manager). Never commit plaintext credentials to Git.
+### Frontend (Cloudflare Pages)
+- `NEXT_PUBLIC_API_URL` — Worker API base URL (baked in at build time; set as a Pages build env var or `frontend/.env.local` for local builds)
 
-### Key Environment Variables
-- `DATABASE_URL`
-- `PORT`
-- `JWT_SECRET`
+### Worker (wrangler secrets/vars — see `wrangler.jsonc`)
+- `JWT_SECRET` / `SECRET_KEY`
+- `ADMIN_USERNAME`, `ADMIN_PASSWORD`
+- `ENVIRONMENT`
+
+Never commit plaintext credentials to Git.
 
 ---
 
 ## 3. Deployment Procedures
 
-### Method A: Single-Host / VPS Deployment (Docker Compose)
+### Method A: CI/CD (Recommended)
 
-1. **Clone repository on host**:
-   ```bash
-   git clone https://github.com/krishujeniya/Hajree.git
-   cd Hajree
-   ```
+Pushing to `main` runs `.github/workflows/ci.yml` (Next.js build + UI audit). On success, `.github/workflows/deploy.yml` deploys:
+1. `frontend/out` → Cloudflare Pages project `hajree`
+2. `edge/worker.ts` → Cloudflare Worker `api` (requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` repo secrets)
 
-2. **Configure environment**:
-   ```bash
-   cp .env.example .env # edit with production secrets
-   ```
+### Method B: Manual Deploy
 
-3. **Start stack in detached mode**:
-   ```bash
-   docker compose up -d --build
-   ```
-
-4. **Verify container health and logs**:
-   ```bash
-   docker compose ps
-   docker compose logs -f
-   ```
-
-### Method B: Pre-built Container Registry Deployment (GHCR)
-
-Pre-built multi-stage production images are published automatically via GitHub Actions:
 ```bash
-docker pull ghcr.io/krishujeniya/hajree:latest
-docker run -d --restart unless-stopped -p 8000:8000 ghcr.io/krishujeniya/hajree:latest
+# Frontend
+git clone https://github.com/krishujeniya/Hajree.git
+cd Hajree/frontend
+npm ci && npm run build          # produces frontend/out
+npx wrangler pages deploy out --project-name=hajree
+
+# Worker (from repo root)
+npx wrangler deploy
 ```
 
 ---
 
 ## 4. Health Check & Readiness Probes
 
-### Verification Command
-Run the designated health check probe to confirm operational readiness:
 ```bash
-curl -f http://localhost:8000/health
-```
+curl -s https://api.<account-subdomain>.workers.dev/health
+# Expected: {"status":"ok","version":"2.0.0","service":"hajree-edge-worker"}
 
-Expected HTTP Response: `200 OK`
+curl -s https://hajree.pages.dev/   # frontend 200
+```
 
 ---
 
 ## 5. Rollback Procedures
 
-If an anomaly, regression, or service failure is detected:
-
-### Step 1: Immediate Container Rollback
-Roll back immediately to the previous immutable release tag or SHA:
-```bash
-# Pull previous known healthy SHA tag
-docker pull ghcr.io/krishujeniya/hajree:sha-<previous-commit-sha>
-
-# Or revert compose to previous git revision
-git checkout <previous-stable-tag>
-docker compose up -d
-```
-
-### Step 2: Verification
-Re-run the health probe to confirm traffic restoration:
-```bash
-curl -f http://localhost:8000/health
-```
+- **Frontend**: Cloudflare Pages → Deployments → rollback to previous deployment, or redeploy a previous git SHA.
+- **Worker**: `npx wrangler rollback` (or `wrangler deployments list` / `wrangler rollback --version-id <id>`).
 
 ---
 
 ## 6. Pre-Flight & Post-Flight Quality Gates
 
-Follow the 4-phase verification protocol before declaring a release complete:
-
-- [ ] **Code Quality**: Static inspection passed; zero lint or AST warnings.
-- [ ] **Build Reproducibility**: Container builds cleanly via multi-stage isolation without dev dependencies.
-- [ ] **Environment Validation**: All required environment variables present; secrets injected via secrets manager.
-- [ ] **Safety & Probes**: Healthcheck endpoints respond with `200 OK`; rollback target verified.
+- [ ] **Code Quality**: `node scripts/audit-ui.mjs` passes; `npm run build` clean.
+- [ ] **Environment Validation**: `NEXT_PUBLIC_API_URL` points at the intended worker; worker secrets configured.
+- [ ] **Safety & Probes**: `/health` returns `200 OK`; rollback target verified.

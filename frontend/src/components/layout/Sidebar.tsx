@@ -123,7 +123,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Brand Header */}
       <div className="h-16 flex items-center gap-3 px-6 border-b border-border/60">
         <img
-          src={`${(import.meta.env.BASE_URL || "/").replace(/\/$/, "")}/logo.svg`}
+          src="/logo.svg"
           alt="Hajree"
           className="w-8 h-8 rounded-xl shadow-sm shrink-0"
         />

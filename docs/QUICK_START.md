@@ -1,52 +1,43 @@
 # Hajree — Quick Start
 
-Hajree is a FastAPI + React/TypeScript attendance application. The modern UI is served from the FastAPI server. The older Streamlit sources under `src/` are legacy and are not the recommended app entry point.
+Hajree is a Next.js frontend backed by a Cloudflare Worker API. The older Python/FastAPI sources have been removed; the Worker (`edge/worker.ts`) is the sole backend.
 
 ## Local setup
 
+Frontend:
+
 ```bash
 git clone https://github.com/krishujeniya/Hajree.git
-cd Hajree
-cp .env.example .env
-# Configure your .env for the deployment.
-python run.py
-```
-
-Open http://localhost:8000 for the public product site. Use **Open Hajree** to sign in, or **Student registration** to create a student account when registration is enabled. The authenticated workspace is also available at http://localhost:8000/app. API documentation is at http://localhost:8000/docs in environments where FastAPI docs are enabled.
-
-## Frontend development
-
-```bash
-cd frontend
+cd Hajree/frontend
 npm install
 npm run dev
 ```
 
-Vite listens on http://localhost:5173 and proxies `/api` to the FastAPI backend on port 8000. The repo includes a Bun lockfile if you prefer Bun.
+Open http://localhost:3000 for the public product site. Use **Open Hajree** to sign in, or **Student registration** to create a student account when registration is enabled. The authenticated workspace is also available at `/app`.
 
-## Docker
+Backend worker (optional, for local API development):
 
 ```bash
-docker compose up --build
+cd Hajree
+wrangler dev
 ```
 
-Open http://localhost:8000.
+Point the frontend at the local worker with `NEXT_PUBLIC_API_URL=http://localhost:8787` in `frontend/.env.local`.
 
 ## Production security checklist
 
-- Replace all bootstrap credentials before deployment. Never use `changeme` in a real institution.
-- Set a strong `SECRET_KEY` and `ADMIN_PASSWORD` and use TLS/HTTPS.
-- Review trusted hosts, CORS, database backups and the retention/deletion policy for biometric data.
+- Configure strong `JWT_SECRET`/`SECRET_KEY`, `ADMIN_PASSWORD` via `wrangler secret put`; never commit them.
+- Set `NEXT_PUBLIC_API_URL` to the production worker URL at build time.
+- Review trusted origins, database backups and the retention/deletion policy for biometric data.
 - Get appropriate consent for face enrollment and retain a non-biometric attendance option.
-- Anti-spoofing is **disabled by default** in `backend/app/core/config.py`; do not assume presentation-attack protection is active.
+- Anti-spoofing is **disabled by default**; do not assume presentation-attack protection is active.
 - Confirm faculty recognition results before finalizing attendance. Verify accuracy in your actual environment.
 
 ## Quality checks
 
 ```bash
 cd frontend && npm run build
-cd ..
-python -m pytest backend/tests
+node scripts/audit-ui.mjs
 ```
 
 See [README.md](../README.md), [Product Inventory](PRODUCT_INVENTORY.md), [Design System](DESIGN_SYSTEM.md), and [QA Report](QA_REPORT.md).

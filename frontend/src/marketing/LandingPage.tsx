@@ -11,10 +11,8 @@ const REPO = "https://github.com/krishujeniya/Hajree";
 const CLONE = "git clone https://github.com/krishujeniya/Hajree.git";
 
 const appUrl = (p: string = ""): string => {
-  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
   const path = p.replace(/^\//, "");
-  if (!path) return base ? `${base}/` : "/";
-  return base ? `${base}/${path}` : `/${path}`;
+  return path ? `/${path}` : "/";
 };
 
 const workflow = [
@@ -84,13 +82,12 @@ const faqs = [
   },
   {
     q: "How do I deploy Hajree?",
-    a: "Clone the repository and run python run.py for local development, or build and deploy the included Docker configuration. Set strong production credentials and review privacy, consent, and security requirements before use with real biometric data.",
+    a: "Clone the repository and run the Next.js frontend with npm, backed by the Cloudflare Worker API. Set strong production credentials and review privacy, consent, and security requirements before use with real biometric data.",
   },
 ] as const;
 
 function Brand({ light = false }: { light?: boolean }) {
-  const base = import.meta.env.BASE_URL || "/";
-  const logoUrl = `${base.replace(/\/$/, "")}/logo.svg`;
+  const logoUrl = "/logo.svg";
   return (
     <span className={"hm-brand" + (light ? " hm-brand--light" : "")}>
       <img src={logoUrl} alt="Hajree Logo" width="36" height="36" />
@@ -310,8 +307,8 @@ export function LandingPage() {
 
         <section className="hm-developer" aria-labelledby="hm-dev-title">
           <div className="hm-container hm-developer-inner">
-            <div data-reveal><span className="hm-overline">05 / OPEN BY DEFAULT</span><h2 id="hm-dev-title">Built to be<br/>yours to run.</h2><p>Explore the FastAPI backend, React frontend and the code behind the experience. Hajree is MIT licensed and self-hostable.</p><a href={REPO} target="_blank" rel="noopener noreferrer" className="hm-pill hm-pill--light"><Github size={17}/> View on GitHub <ArrowUpRight size={16}/></a></div>
-            <div className="hm-terminal"><div className="hm-terminal-top"><span><i/><i/><i/></span><span>GET STARTED / TERMINAL</span><Code2 size={17}/></div><div className="hm-terminal-command"><span>$</span><code>{CLONE}</code></div><div className="hm-terminal-command"><span>$</span><code>cd Hajree &amp;&amp; python run.py</code></div><button type="button" onClick={copyClone} className="hm-copy"><ClipboardCheck size={16}/>{copyState}</button><p role="status" aria-live="polite" className="hm-copy-status">{copyState === "Copied!" ? "Clone command copied to clipboard." : copyState === "Copy unavailable" ? "Select the command to copy it manually." : ""}</p></div>
+            <div data-reveal><span className="hm-overline">05 / OPEN BY DEFAULT</span><h2 id="hm-dev-title">Built to be<br/>yours to run.</h2><p>Explore the Next.js frontend, Cloudflare Worker backend and the code behind the experience. Hajree is MIT licensed and self-hostable.</p><a href={REPO} target="_blank" rel="noopener noreferrer" className="hm-pill hm-pill--light"><Github size={17}/> View on GitHub <ArrowUpRight size={16}/></a></div>
+            <div className="hm-terminal"><div className="hm-terminal-top"><span><i/><i/><i/></span><span>GET STARTED / TERMINAL</span><Code2 size={17}/></div><div className="hm-terminal-command"><span>$</span><code>{CLONE}</code></div><div className="hm-terminal-command"><span>$</span><code>cd Hajree/frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></div><button type="button" onClick={copyClone} className="hm-copy"><ClipboardCheck size={16}/>{copyState}</button><p role="status" aria-live="polite" className="hm-copy-status">{copyState === "Copied!" ? "Clone command copied to clipboard." : copyState === "Copy unavailable" ? "Select the command to copy it manually." : ""}</p></div>
           </div>
         </section>
 

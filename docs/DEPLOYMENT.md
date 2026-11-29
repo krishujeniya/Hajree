@@ -1,78 +1,67 @@
 # Hajree Platform — Deployment Guide
 
-This guide details how to deploy the **FastAPI backend on Vercel** and the **React frontend on GitHub Pages**.
+Hajree deploys to **Cloudflare** only: Cloudflare Pages serves the Next.js static export, and a Cloudflare Worker (`edge/worker.ts`) serves the API with SQLite D1 and KV.
 
 ---
 
-## 1. Frontend Deployment on GitHub Pages
+## 1. Cloudflare Native Deployment (Recommended)
 
-The frontend is a React + Vite + TypeScript application configured to build with relative asset links and automated SPA routing fallback (`404.html`).
+### Overview of Cloudflare Components
+- **Frontend**: Cloudflare Pages (`https://hajree.pages.dev`) serving the Next.js static export from `frontend/out`.
+- **Backend API**: Cloudflare Worker `api` (`edge/worker.ts` & `wrangler.jsonc`) at `https://api.<account-subdomain>.workers.dev`, handling JWT auth, role RBAC, attendance registers, and lecture management on D1 + KV.
 
-### Step 1: Enable GitHub Pages in Repository Settings
-1. Go to your repository on GitHub: `https://github.com/<username>/Hajree`.
-2. Click **Settings** → **Pages** (under the "Code and automation" section).
-3. Under **Build and deployment** → **Source**, select **GitHub Actions**.
+The frontend calls the Worker directly via `NEXT_PUBLIC_API_URL`; there is no gateway layer.
 
-### Step 2: Configure Environment Variables
-1. In repository **Settings** → **Secrets and variables** → **Actions**.
-2. Switch to the **Variables** tab.
-3. Click **New repository variable**:
-   - **Name**: `VITE_API_URL`
-   - **Value**: `https://<your-vercel-backend-name>.vercel.app/api`
-   *(Leave blank or set to `/api` if testing locally).*
+### Step 1: Deploy Worker & D1 Database
+1. Install Wrangler CLI:
+   ```bash
+   npm install -g wrangler
+   ```
+2. Log in to your Cloudflare account:
+   ```bash
+   wrangler login
+   ```
+3. Initialize D1 Database (if not already created):
+   ```bash
+   wrangler d1 create shared-production-db
+   ```
+   *(Update the database ID in `wrangler.jsonc` if needed).*
+4. Deploy the Worker:
+   ```bash
+   wrangler deploy
+   ```
 
-### Step 3: Trigger the Deployment
-- Push changes to the `main` branch affecting `frontend/**` or `.github/workflows/deploy-pages.yml`.
-- Or manually trigger it:
-  1. Go to the **Actions** tab on GitHub.
-  2. Select **Deploy Frontend to GitHub Pages**.
-  3. Click **Run workflow** → select branch `main` → click **Run workflow**.
+### Step 2: Configure Cloudflare Environment Variables & Secrets
+In your Cloudflare dashboard (or via `wrangler secret put <KEY>`):
 
-Your site will be live at:
-```
-https://<username>.github.io/Hajree/
-```
-
----
-
-## 2. Backend Deployment on Vercel
-
-The backend entrypoint is configured in `api/index.py` and routed via `vercel.json` to the FastAPI ASGI application.
-
-### Step 1: Import Project into Vercel
-1. Log in to your [Vercel Dashboard](https://vercel.com).
-2. Click **Add New...** → **Project**.
-3. Select your GitHub repository (`Hajree`).
-4. Keep the **Framework Preset** as **Other**.
-5. Set the **Root Directory** to `./` (repository root).
-
-### Step 2: Set Environment Variables on Vercel
-Under **Settings** → **Environment Variables**, add the following:
-
-| Variable Name | Recommended Value | Purpose |
+| Variable / Secret | Recommended Value | Purpose |
 | :--- | :--- | :--- |
-| `VERCEL_SUPPORT_LARGE_FUNCTIONS` | `1` | Enables bundle support up to 5 GB on Fluid Compute for deep learning packages |
-| `CORS_ORIGINS` | `https://<username>.github.io` | Allows cross-origin API requests from GitHub Pages |
-| `COOKIE_SAMESITE` | `none` | Allows session cookies to be shared cross-origin between `github.io` and `vercel.app` |
-| `COOKIE_SECURE` | `true` | Required by browsers when `SameSite=None` |
-| `SECRET_KEY` | *(Generate a 64-char random string)* | Production secret for signing JWT access and refresh tokens |
-| `FACE_WARMUP` | `false` | Disables background warmup thread to avoid cold start execution hangs |
 | `ENVIRONMENT` | `production` | Enables production security guardrails |
-| `DATABASE_URL` | `postgresql://user:pass@host/dbname` | *(Optional/Recommended)* Remote PostgreSQL database (e.g. Neon, Supabase). Defaults to `/tmp/data/hajree.db` (ephemeral) |
+| `SECRET_KEY` / `JWT_SECRET` | *(Generate a 64-char random string)* | Secret for signing JWT access tokens |
+| `ADMIN_USERNAME` | `admin` | Bootstrap administrator username |
+| `ADMIN_PASSWORD` | *(strong password)* | Bootstrap administrator password |
 
-### Step 3: Deploy
-Click **Deploy**. Vercel will install the dependencies from `requirements.txt` and launch the API serverless handler.
+### Step 3: Frontend Build & Deploy
+```bash
+cd frontend
+npm ci
+npm run build                                   # produces frontend/out
+npx wrangler pages deploy out --project-name=hajree
+```
 
-Your API health endpoint will be accessible at:
-```
-https://<your-project>.vercel.app/api/health/ready
-```
+Set `NEXT_PUBLIC_API_URL=https://api.<account-subdomain>.workers.dev` as a Pages build environment variable (or in `frontend/.env.local`) before building so the API base URL is baked into the static export.
+
+### Step 4: Automated GitHub Actions Deployments
+Configure GitHub repository secrets under **Settings** → **Secrets and variables** → **Actions**:
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+When commits are pushed to `main`, `.github/workflows/ci.yml` builds the frontend and `.github/workflows/deploy.yml` deploys both the Pages site and the Worker.
 
 ---
 
-## 3. Architecture & Operational Considerations
+## 2. Operational Endpoints
 
-- **Serverless vs Containerized Backend**:
-  Vercel serverless functions have ephemeral file storage (wiped when instances spin down) and execution time limits.
-  - If you use Vercel, attach an external managed PostgreSQL database (`DATABASE_URL`) to persist attendance records.
-  - For full-speed biometric facial analysis with local embeddings and SQLite, consider deploying via the provided `Dockerfile` / `docker-compose.yml` on Render, Railway, or VPS.
+- **Health Check**: `/health` or `/healthz` on the worker
+- **Readiness Probe**: `/health/ready`
+- **Application Metadata**: `/meta`
