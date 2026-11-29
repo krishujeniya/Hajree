@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   rename:
-    name: Set workers.dev subdomain to hajree
+    name: Set workers.dev subdomain to hajree (rollback to curavex on failure)
     runs-on: ubuntu-latest
     steps:
       - name: Show current subdomain
@@ -19,13 +19,38 @@ jobs:
           curl -sS "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/workers/subdomain" \
             -H "Authorization: Bearer ${CF_API_TOKEN}" | jq .
 
-      - name: Rename subdomain to hajree
+      - name: Delete subdomain, claim hajree, rollback on failure
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          curl -sS -X PUT \
+          set -x
+          curl -sS -X DELETE \
+            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/workers/subdomain" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" | jq .
+
+          RESP=$(curl -sS -X PUT \
             "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/workers/subdomain" \
             -H "Authorization: Bearer ${CF_API_TOKEN}" \
             -H "Content-Type: application/json" \
-            -d '{"subdomain":"hajree"}' | jq .
+            -d '{"subdomain":"hajree"}')
+          echo "$RESP" | jq .
+
+          if ! echo "$RESP" | jq -e '.success == true' > /dev/null; then
+            echo "::warning::hajree claim failed — restoring curavex"
+            curl -sS -X PUT \
+              "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/workers/subdomain" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d '{"subdomain":"curavex"}' | jq .
+            exit 1
+          fi
+
+      - name: Verify new subdomain
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          sleep 10
+          curl -sS "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/workers/subdomain" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" | jq .
