@@ -10,7 +10,7 @@
 
 ### Declared Service Topology
 - **`hajree` (Cloudflare Pages)**: Next.js static export (`frontend/out`) — `https://hajree.pages.dev`
-- **`api` (Cloudflare Worker)**: TypeScript API (`edge/worker.ts`) with D1 database and KV namespace — `https://api.<account-subdomain>.workers.dev`
+- **`api` (Cloudflare Worker)**: TypeScript API (`edge/worker.ts`) with D1 database and KV namespace — `https://api.curavex.workers.dev`
 
 The frontend calls the Worker directly via `NEXT_PUBLIC_API_URL`. There is no API gateway layer.
 
@@ -56,7 +56,7 @@ npx wrangler deploy
 ## 4. Health Check & Readiness Probes
 
 ```bash
-curl -s https://api.<account-subdomain>.workers.dev/health
+curl -s https://api.curavex.workers.dev/health
 # Expected: {"status":"ok","version":"2.0.0","service":"hajree-edge-worker"}
 
 curl -s https://hajree.pages.dev/   # frontend 200

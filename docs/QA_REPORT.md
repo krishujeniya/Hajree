@@ -44,7 +44,7 @@ The GitHub connector allows checking repository source and committing changes, *
 3. Face anti-spoofing is off by default in backend settings; it is not claimed as active.
 4. Recognized identities require human verification. Non-biometric attendance is supported.
 5. No new dependencies, analytics trackers, external backend services, or sensitive data are included in the landing page.
-6. Website and app are served as a Next.js static export on Cloudflare Pages; the API is the Cloudflare Worker at \`api.<subdomain>.workers.dev\`. Local routing should be verified in the deployed environment.
+6. Website and app are served as a Next.js static export on Cloudflare Pages; the API is the Cloudflare Worker at \`api.curavex.workers.dev\`. Local routing should be verified in the deployed environment.
 
 ## Verification steps for maintainers
 
