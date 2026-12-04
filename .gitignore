@@ -65,3 +65,21 @@ Desktop.ini
 !.env.example
 .dev.vars
 .wrangler/
+
+# Agent & workspace metadata
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+COPILOT.md
+.agents/
+.claude/
+.codex/
+.cursor/
+.cursorrules
+.windsurfrules
+.roo/
+.cline/
+.aider*
+.pi/
+.hermes/
+skills-lock.json

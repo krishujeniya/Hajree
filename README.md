@@ -79,7 +79,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` (see `.env.example`) to point at your API worker — defaults to the production worker URL.
+The app runs at `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` (see `frontend/.env.example`) to point at your API worker — defaults to the production worker URL.
 
 ### 2. Backend API (Cloudflare Worker)
 
