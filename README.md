@@ -89,7 +89,7 @@ wrangler dev      # local worker with D1/KV bindings
 wrangler deploy   # deploy to hajree.krishujeniya.workers.dev
 ```
 
-The worker (`edge/worker.ts`) serves auth, users, subjects, lectures, attendance, and recognition endpoints backed by Cloudflare D1 and KV. See [`wrangler.jsonc`](wrangler.jsonc) for bindings and secrets.
+The worker (`backend/worker.ts`) serves auth, users, subjects, lectures, attendance, and recognition endpoints backed by Cloudflare D1 and KV. See [`wrangler.jsonc`](wrangler.jsonc) for bindings and secrets.
 
 ### 3. Demo Credentials (worker-seeded)
 
@@ -105,7 +105,7 @@ The worker (`edge/worker.ts`) serves auth, users, subjects, lectures, attendance
 
 ```
 Hajree/
-├── edge/
+├── backend/
 │   └── worker.ts             # Cloudflare Worker API (auth, D1, KV, attendance)
 ├── frontend/                 # Next.js 15 app (static export → Cloudflare Pages)
 │   ├── src/

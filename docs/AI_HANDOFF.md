@@ -17,7 +17,7 @@
      - `SECRET_KEY` / `JWT_SECRET=<configured>`
 
 ## Key Configuration Files
-- `edge/worker.ts`: Cloudflare Worker handling authentication, database operations, lectures, and attendance.
+- `backend/worker.ts`: Cloudflare Worker handling authentication, database operations, lectures, and attendance.
 - `wrangler.jsonc`: Cloudflare Worker configuration with D1 database and KV namespaces.
 - `frontend/src/api/client.ts`: Typed API client; base URL from `NEXT_PUBLIC_API_URL` (default `https://hajree.krishujeniya.workers.dev`).
 - `.github/workflows/deploy.yml`: CI-driven deploy of Pages frontend + Worker.

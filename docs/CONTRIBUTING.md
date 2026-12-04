@@ -38,7 +38,7 @@ Point the frontend at a local worker with `NEXT_PUBLIC_API_URL=http://localhost:
 ## Project Structure
 
 ```
-edge/worker.ts     # Cloudflare Worker API (auth, D1, KV, attendance)
+backend/worker.ts     # Cloudflare Worker API (auth, D1, KV, attendance)
 frontend/src/
 ├── api/           # Typed API client
 ├── app/           # App Router pages (/ , /login, /register, /app)

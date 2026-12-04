@@ -1,6 +1,6 @@
 # Hajree — Quick Start
 
-Hajree is a Next.js frontend backed by a Cloudflare Worker API. The older Python/FastAPI sources have been removed; the Worker (`edge/worker.ts`) is the sole backend.
+Hajree is a Next.js frontend backed by a Cloudflare Worker API. The older Python/FastAPI sources have been removed; the Worker (`backend/worker.ts`) is the sole backend.
 
 ## Local setup
 

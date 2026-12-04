@@ -60,7 +60,7 @@ Then run \`cd frontend && npm run dev\`. Verify public landing, sign-in, student
 
 ## Deployment
 
-Deploy the Next.js static export (\`frontend/out\`) to Cloudflare Pages and the Worker (\`edge/worker.ts\`) via \`wrangler deploy\` — see \`DEPLOYMENT.md\`. Configure \`NEXT_PUBLIC_API_URL\`, worker \`SECRET_KEY\`/\`JWT_SECRET\`, \`ADMIN_PASSWORD\`, HTTPS, storage retention, database backups and appropriate consent before accepting real biometric enrollment.
+Deploy the Next.js static export (\`frontend/out\`) to Cloudflare Pages and the Worker (\`backend/worker.ts\`) via \`wrangler deploy\` — see \`DEPLOYMENT.md\`. Configure \`NEXT_PUBLIC_API_URL\`, worker \`SECRET_KEY\`/\`JWT_SECRET\`, \`ADMIN_PASSWORD\`, HTTPS, storage retention, database backups and appropriate consent before accepting real biometric enrollment.
 
 ## Remaining gaps
 

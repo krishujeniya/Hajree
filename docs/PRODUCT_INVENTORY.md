@@ -10,8 +10,8 @@ Audited against the repository on 2026-11-06. This is one application, not a mul
 | Type | Open-source attendance SaaS-style application / self-hosted web app |
 | Audience | Administrators, faculty, students |
 | Licensing | MIT license in \`LICENSE\` |
-| Runtime | Cloudflare Worker backend (\`edge/worker.ts\`, D1 + KV); Next.js 15 + TypeScript frontend (static export) |
-| Recognition | Face matching endpoints served by the Worker (\`edge/worker.ts\`) |
+| Runtime | Cloudflare Worker backend (\`backend/worker.ts\`, D1 + KV); Next.js 15 + TypeScript frontend (static export) |
+| Recognition | Face matching endpoints served by the Worker (\`backend/worker.ts\`) |
 | Anti-spoofing | Disabled by default in backend settings; do not market it as enabled by default |
 | Faculty workflow | Image recognition assisted attendance, manual roll call, dashboard, reports |
 | Admin workflow | Accounts, courses, student enrollment and system diagnostics |

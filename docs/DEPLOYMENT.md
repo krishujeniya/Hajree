@@ -1,6 +1,6 @@
 # Hajree Platform — Deployment Guide
 
-Hajree deploys to **Cloudflare** only: Cloudflare Pages serves the Next.js static export, and a Cloudflare Worker (`edge/worker.ts`) serves the API with SQLite D1 and KV.
+Hajree deploys to **Cloudflare** only: Cloudflare Pages serves the Next.js static export, and a Cloudflare Worker (`backend/worker.ts`) serves the API with SQLite D1 and KV.
 
 ---
 
@@ -8,7 +8,7 @@ Hajree deploys to **Cloudflare** only: Cloudflare Pages serves the Next.js stati
 
 ### Overview of Cloudflare Components
 - **Frontend**: Cloudflare Pages (`https://hajree.pages.dev`) serving the Next.js static export from `frontend/out`.
-- **Backend API**: Cloudflare Worker `hajree` (`edge/worker.ts` & `wrangler.jsonc`) at `https://hajree.krishujeniya.workers.dev`, handling JWT auth, role RBAC, attendance registers, and lecture management on D1 + KV.
+- **Backend API**: Cloudflare Worker `hajree` (`backend/worker.ts` & `wrangler.jsonc`) at `https://hajree.krishujeniya.workers.dev`, handling JWT auth, role RBAC, attendance registers, and lecture management on D1 + KV.
 
 The frontend calls the Worker directly via `NEXT_PUBLIC_API_URL`; there is no gateway layer.
 
